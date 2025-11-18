@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List Practise</title>
+    <style>
+        body{
+            background: rgb(228, 211, 220);
+            min-height:100vh;
+            text-align:center;
+            margin-top:70px;
+        }
+        input{
+            padding:20px 30px;
+            border:none;
+            color:green;
+            font-size: 18px;
+        }
+        button{
+            margin-left:20px;
+            padding:10px 40px;
+            color:#f9f9f9;
+            background: #000;
+            border:none;
+            margin-top:10px;
+        }
+        button:hover{
+            color:aqua;
+            background: #3f012421;
+            border:none;
+            font-weight: bold;
+        }
+        ul{
+            list-style:none;
+            margin-top:10px;
+        }
+        li{background-color: aqua; border:2px rgb(1, 16, 16);}
+    </style>
+</head>
+<body>
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button id="addBtn">Add</button>
+    <ul id="taskList"></ul>
+</body>
+</html>
+<script>
+    const input=document.getElementById("taskInput");
+    const addBtn=document.getElementById("addBtn");
+    const taskList=document.getElementById("taskList");
+
+    addBtn.addEventListener("click",()=>{
+        if(input.value.trim() === "")return;
+        const li=document.createElement('li');
+        li.textContent=input.value;
+
+        const delBtn=document.createElement("button");
+        delBtn.textContent="Delete";
+        delBtn.addEventListener("click",()=>li.remove());
+
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+        input.value="";
+
+        
+    });
+</script>

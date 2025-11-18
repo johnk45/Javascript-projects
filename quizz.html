@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.quiz-container {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 350px;
+  text-align: center;
+}
+
+h1 {
+  color: #333;
+}
+
+.btn {
+  display: block;
+  background: #eee;
+  border: none;
+  margin: 8px 0;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  background: #d3e0ff;
+}
+
+#next-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#next-btn:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple JS Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>JavaScript Quiz</h1>
+    <div id="quiz">
+      <h2 id="question">Question text</h2>
+      <div class="choices">
+        <button class="btn" id="a"></button>
+        <button class="btn" id="b"></button>
+        <button class="btn" id="c"></button>
+        <button class="btn" id="d"></button>
+      </div>
+      <button id="next-btn">Next</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<script>
+    const quizData = [
+  {
+    question: "1. What does 'let' do in JavaScript?",
+    a: "Declares a constant",
+    b: "Declares a block-scoped variable",
+    c: "Defines a function",
+    d: "Creates a loop",
+    correct: "b"
+  },
+  {
+    question: "2. What symbol is used for comments in JS?",
+    a: "//",
+    b: "/* */",
+    c: "#",
+    d: "<!-- -->",
+    correct: "a"
+  },
+  {
+    question: "3. Which operator checks both value and type?",
+    a: "==",
+    b: "=",
+    c: "===",
+    d: "!=",
+    correct: "c"
+  },
+  {
+    question: "4. How do you create a function in JS?",
+    a: "function = myFunction()",
+    b: "function myFunction()",
+    c: "create.myFunction()",
+    d: "def myFunction()",
+    correct: "b"
+  }
+];
+
+const questionEl = document.getElementById("question");
+const answerBtns = document.querySelectorAll(".btn");
+const nextBtn = document.getElementById("next-btn");
+
+let currentQuestion = 0;
+let score = 0;
+
+// Load first question
+loadQuestion();
+
+function loadQuestion() {
+  resetState();
+  let q = quizData[currentQuestion];
+  questionEl.textContent = q.question;
+  answerBtns[0].textContent = q.a;
+  answerBtns[1].textContent = q.b;
+  answerBtns[2].textContent = q.c;
+  answerBtns[3].textContent = q.d;
+  
+  answerBtns.forEach(btn => {
+    btn.onclick = () => selectAnswer(btn, q.correct);
+  });
+}
+
+function selectAnswer(btn, correct) {
+  const selected = btn.textContent;
+  const correctAnswer = quizData[currentQuestion][correct];
+  
+  if (btn.textContent === correctAnswer) {
+    btn.style.background = "#7FFF7F"; // green
+    score++;
+  } else {
+    btn.style.background = "#FF7F7F"; // red
+  }
+
+  // Disable buttons after answer
+  answerBtns.forEach(b => b.disabled = true);
+  nextBtn.style.display = "block";
+}
+
+function resetState() {
+  nextBtn.style.display = "none";
+  answerBtns.forEach(btn => {
+    btn.disabled = false;
+    btn.style.background = "#eee";
+  });
+}
+
+nextBtn.onclick = () => {
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+};
+
+function showResult() {
+  questionEl.textContent = `🎉 You scored ${score} out of ${quizData.length}!`;
+  document.querySelector(".choices").style.display = "none";
+  nextBtn.textContent = "Restart";
+  nextBtn.onclick = restartQuiz;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  document.querySelector(".choices").style.display = "block";
+  nextBtn.textContent = "Next";
+  loadQuestion();
+}
+
+</script>

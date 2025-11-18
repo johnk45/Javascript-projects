@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple JS Quiz with Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .quiz-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #0056b3; }
+    #timer {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2 id="question">Loading question...</h2>
+    <div id="timer">Time left: <span id="time">10</span>s</div>
+    <div id="answers"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1️⃣ What does HTML stand for?",
+        answers: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"],
+        correct: 0
+      },
+      {
+        question: "2️⃣ Which keyword declares a block-scoped variable in JavaScript?",
+        answers: ["var", "let", "const"],
+        correct: 1
+      },
+      {
+        question: "3️⃣ What symbol is used for comments in JS?",
+        answers: ["//", "/* */", "#"],
+        correct: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timeLeft = 10;
+    let timer;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const timeEl = document.getElementById("time");
+
+    function startQuiz() {
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timer);
+      timeLeft = 10;
+      timeEl.textContent = timeLeft;
+
+      const question = quizData[currentQuestion];
+      questionEl.textContent = question.question;
+      answersEl.innerHTML = "";
+
+      question.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.classList.add("btn");
+        button.addEventListener("click", () => selectAnswer(index));
+        answersEl.appendChild(button);
+      });
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          nextQuestion();
+        }
+      }, 1000);
+    }
+
+    function selectAnswer(index) {
+      clearInterval(timer);
+      if (index === quizData[currentQuestion].correct) {
+        score++;
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong!");
+      }
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionEl.textContent = `🎉 Quiz Complete!`;
+      answersEl.innerHTML = `You scored ${score} out of ${quizData.length}.`;
+      document.getElementById("timer").style.display = "none";
+    }
+
+    startQuiz();
+  </script>
+</body>
+</html>

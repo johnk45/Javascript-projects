@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz App</title>
+</head>
+<style>
+    body{
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        justify-content: center;
+        align-items: center;
+        background: linen;
+        text-align: center;
+        font-size: 18px;
+        margin:0;
+        padding:20px;
+        display:flex;
+
+    }
+    #quiz-container{
+        width:400px;
+        padding:20px;
+        margin:20px;
+        border:2px solid black;
+        background-color: #f9f9f9;
+        margin:50px;
+    }
+    .dark-mode{
+        background:#000;
+        color:white;
+    }
+</style>
+<body>
+    <p>The button below changes the background color</p>
+    <button id="themeBtn">Change Theme</button>
+    <div id="quiz-container">
+        <h2 id="question">Loading Question....</h2>
+        <div id="timer">Time left:<span>10</span>s</div>
+        <div id="answers"></div>
+    </div>
+</body>
+</html>
+<script>
+    quizData = [
+        {question:"What does HTML stand for:",
+            answers:["Hypertext Markup Language","Home Text Markup Language","HyperLinks"],
+            correct:0
+        },
+        {question:"What keyword is block scoped variable",
+            answers:["var","let","const"],
+            correct:1
+        },
+        {question:"What is the symbol of comment in  JS",
+            answers:["/* /*","/","//"],
+            correct:2
+        }];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft=10;
+        let timer;
+
+        const questionEl = document.getElementById("question");
+        const answersEl = document.getElementById("answers");
+        const timeEl = document.getElementById("timer");
+
+        function startQuiz(){
+            showQuestion();
+        }
+
+        function showQuestion(){
+            clearInterval(timer);
+            timeLeft = 10;
+            timeEl.textContent = timeLeft;
+
+            const question = quizData[currentQuestion];
+            questionEl.textContent = question.question;
+            answersEl.innerHTML = "";
+
+            question.answers.forEach((answer,index) => {
+                const button = document.createElement("button");
+                button.textContent = answer;
+                button.classList.add('btn');
+                button.addEventListener("click",()=>  selectAnswer());
+                answersEl.appendChild(button);
+            });
+            timer = setInterval(()=>{
+                timeLeft--;
+                timeEl.textContent=timeLeft;
+
+                if(timeLeft <=0){
+                    clearInterval(timer);
+                    nextQuestion();
+                }
+            },1000);
+        }
+        function selectAnswer(index){
+            clearInterval(timer);
+
+            if(index === quizData[currentQuestion].correct){
+                score++;
+                alert("☑️ Correct");
+            }else{
+                alert("❌ wrong");
+            }
+            nextQuestion();
+        }
+        function nextQuestion(){
+            currentQuestion++;
+
+            if(currentQuestion<quizData.length){
+                showQuestion();
+            }else{
+                showResult;
+            }
+        }
+        function showResult(){
+            questionEl.textContent=`Question complete`;
+
+            answersEl.innerHTML = `You scored ${score} out of ${quizzData.length}`;
+            document.getElementById("timer").style.display="none";
+        }
+        startQuiz();
+</script>
+
+<script>
+    const themeBtn=document.getElementById("themeBtn");
+    themeBtn.addEventListener("click",()=>{
+        document.body.classList.toggle("dark-mode");
+    });
+</script>

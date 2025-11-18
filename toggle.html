@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .highlight{
+            background: crimson;
+            color:white;
+            padding:10px;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+    <p id="note">The button below will change the color of text</p>
+    <button id="toggleBtn">Toggle highlight</button>
+</body>
+</html>
+<script>
+    const note=document.getElementById("note");
+    const button=document.getElementById("toggleBtn");
+
+    button.addEventListener("click",()=>{
+        note.classList.toggle("highlight");
+    });
+</script>

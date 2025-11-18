@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz app </title>
+</head>
+<body>
+    <div>
+        <h2>Welcome to the Quiz App!</h2>
+        <button onclick="startQuiz()">Start Quiz</button>
+</body>
+</html>
+<script>
+function startQuiz(){
+    const questions=[
+        {
+            question:"What is the capital of France?",
+            options:["Berlin","Madrid","Paris","Rome"],
+            answer:2
+        },
+        {
+            question:"Which planet is known as the Red Planet?",
+            options:["Earth","Mars","Jupiter","Saturn"],
+            answer:1
+        },
+        {
+            question:"Who wrote 'To be, or not to be'?",
+            options:["Charles Dickens","Mark Twain","William Shakespeare","Jane Austen"],
+            answer:2
+        }
+    ];
+    let score=0;
+    for(let i=0;i<questions.length;i++){
+        let userAnswer=parseInt(prompt(questions[i].question + "\n" + questions[i].options.map((option,index) => index + ": " + option).join("\n")));
+        if(userAnswer === questions[i].answer){
+            score++;
+            alert("Correct!");
+        }else{
+            alert("Wrong! The correct answer is: " + questions[i].options[questions[i].answer]);
+        }
+    }
+    alert("Quiz Over! Your score is: " + score + "/" + questions.length);
+}
+</script>

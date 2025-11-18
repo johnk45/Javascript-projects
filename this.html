@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Click me</button>
+    
+</body>
+</html>
+<script>
+    const button=document.querySelector('button');
+    button.addEventListener("click",()=>{
+     var monitor = {
+        threshold:5,
+        check: function(value){
+            if(value > this.threshold){
+                this.display("Value is tooh high");
+            }
+        },
+        display(message){        
+            alert(message);
+        }
+     };
+        
+    });
+    monitor.check(7);
+    var badCheck = monitor.check;
+    badCheck(15);
+    var check = monitor.check.bind(monitor);
+    check(15);
+
+    var check8 = monitor.check.bind(monitor, 8);
+    check8();
+</script>

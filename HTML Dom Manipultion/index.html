@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top:70px;
+            align-items:center;
+
+        }
+        button{
+            padding:10px 20px;
+            margin-left:10px;
+            background: teal;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="count">0</h2>
+    <button id="increase">➕</button>
+    <button id="decrease">➖</button>
+    <button id="reset">Reset</button>
+</body>
+</html>
+
+<script>
+    const countDisplay=document.getElementById('count');
+    const increase = document.getElementById('increase');
+    increase.addEventListener("click",()=>{
+count++;
+countDisplay.textContent=count;
+    });
+
+    const decrease=document.getElementById('decrease');
+    decrease.addEventListener("click",()=>{
+        count--;
+        countDisplay.textContent=count;
+    });
+    const reset=document.getElementById('reset');
+    reset.addEventListener("click",()=>{
+        count=0;
+        countDisplay.textContent=count;
+    });
+</script>
+
+
+
+
+

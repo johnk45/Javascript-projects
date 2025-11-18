@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            transition:background-color 0.5s,color 0.4s;
+            text-align:center;
+            padding:50px;
+        }
+        .dark-mode{
+            background:#121212;
+            color:#ffffff;
+        }
+        button{
+            padding:10px 20px;
+            cursor:pointer;
+            border-radius:8px;
+            border:none;
+            background: #00121a;
+            color:#00bcd4;;
+        }
+    </style>
+</head>
+<body>
+    <h2>Theme Switcher</h2>
+    <p>The btton below is to toggle light and dark mode.</p>
+    <button id="themeBtn">Toggle Theme</button>
+</body>
+</html>
+<script>
+  const button=document.getElementById("themeBtn");
+  button.addEventListener("click",()=>{
+document.body.classList.toggle('dark-mode');
+  });
+</script>

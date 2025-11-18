@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM manipulation - style the header</title>
+</head>
+<body>
+    <header id="main">Welcome to DOM manipulation by John Katana</header>
+    <button>Change Color</button>
+</body>
+</html>
+<script>
+    const heading=document.getElementById("main");
+    const button=document.querySelector("button");
+
+
+    button.addEventListener("click",()=>{
+        const colors=["red","blue","green","yellow","purple","#00bcd4"];
+        const randomColor=colors[Math.floor(Math.random()*colors.length)];
+        heading.style.color=randomColor;
+    });
+</script>

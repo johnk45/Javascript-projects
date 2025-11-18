@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="note">This paragraph will be removed</p>
+    <button id="removeBtn">Remove paragraph</button>
+    
+</body>
+</html>
+<script>
+    const note=document.getElementById("note");
+    const button=document.getElementById("removeBtn");
+
+    button.addEventListener("click",()=>{
+        note.remove();
+    });
+</script>
